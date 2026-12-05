@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irregular Verbs · Past Simple</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Irregular Verbs <span>Past Simple</span></h1>
+
+    <!-- Start screen -->
+    <section id="screen-start" class="screen">
+      <p class="lead">Escriu el <strong>past simple</strong> de cada verb.</p>
+      <p class="label">Quants verbs vols practicar?</p>
+      <div class="sizes" id="sizes">
+        <button type="button" data-size="10">10</button>
+        <button type="button" data-size="20">20</button>
+        <button type="button" data-size="30">30</button>
+        <button type="button" data-size="all">Tots</button>
+      </div>
+
+      <div id="history" class="history" hidden>
+        <div class="history-head">
+          <h2>Sessions anteriors</h2>
+          <button type="button" class="link" id="btn-clear-history">Esborrar</button>
+        </div>
+        <ul id="history-list"></ul>
+      </div>
+    </section>
+
+    <!-- Question screen -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="status">
+        <span id="progress"></span>
+        <span><span class="ok" id="count-ok">0</span> · <span class="ko" id="count-ko">0</span></span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+
+      <div class="card">
+        <div class="base" id="base"></div>
+        <div class="translation" id="translation"></div>
+      </div>
+
+      <form id="answer-form" autocomplete="off">
+        <input id="answer" type="text" placeholder="past simple…"
+               autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button type="submit" id="btn-check">Comprovar</button>
+      </form>
+
+      <div id="feedback" class="feedback" hidden></div>
+      <button type="button" id="btn-next" class="next" hidden>Següent ↵</button>
+
+      <button type="button" class="link quit" id="btn-quit">Abandonar la sessió</button>
+    </section>
+
+    <!-- Results screen -->
+    <section id="screen-results" class="screen" hidden>
+      <div class="score" id="score"></div>
+      <ul class="results" id="results-list"></ul>
+      <div class="actions">
+        <button type="button" id="btn-review">Repassar els fallats</button>
+        <button type="button" id="btn-restart" class="secondary">Nova sessió</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="verbs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
